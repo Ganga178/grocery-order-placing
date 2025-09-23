@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"> Good to see you! Your daily dose of goodness starts here. 🍉</div>
+    <div class="nav-links">
+      <span id="profileIcon">Profile ▼</span>
+      <div id="profileDropdown" class="dropdown-content">
+        <p><strong>Name:</strong> <span id="name"></span></p>
+        <p><strong>Email:</strong> <span id="email"></span></p>
+        <p><strong>Phone:</strong> <span id="phone"></span></p>
+        <p><strong>Address:</strong> <span id="address"></span></p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav> 
+ 
+  <div class="container">
+    <h2>Products</h2>
+    <div id="productsList" class="products-grid"></div>
+  </div>
+
+  <div class="container">
+    <h2>Your Orders</h2>
+    <div id="ordersList"></div>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalProductName"></h3>
+      <p><strong>Category:</strong> <span id="modalProductCategory"></span></p>
+      <p><strong>Price:</strong> ₹<span id="modalProductPrice"></span></p>
+      <p><strong>Stock:</strong> <span id="modalProductStock"></span></p>
+      <label>Quantity: <input type="number" id="modalQuantity" min="1" value="1"></label>
+      <div>
+  <label>Enter UPI ID:</label>
+  <input type="text" id="upiId" placeholder="example@upi" required>
+</div>
+
+      <button onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
